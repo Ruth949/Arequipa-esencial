@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sillar & Misti | Arequipa 2D/1N</title>
+    <style>
+        :root {
+            --azul-misti: #0B3C6E;
+            --rojo-sillar: #C4512E;
+            --oro-sol: #F2A01F;
+            --verde-campina: #2FA66A;
+            --crema-sillar: #FFF6E8;
+            --blanco: #FFFFFF;
+            --texto: #2A2A2A;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--crema-sillar); color: var(--texto); line-height: 1.5; }
+
+        /* Navegación */
+        header {
+            background: var(--blanco);
+            padding: 1rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(11, 60, 110, 0.08);
+        }
+        .marca { font-size: 1.5rem; font-weight: 800; color: var(--azul-misti); letter-spacing: 0.5px; }
+        .marca span { color: var(--rojo-sillar); }
+        nav a { margin-left: 1.8rem; text-decoration: none; color: var(--azul-misti); font-weight: 600; font-size: 0.95rem; transition: 0.3s; }
+        nav a:hover { color: var(--rojo-sillar); }
+
+        /* Hero / Portada */
+        .hero {
+            background: linear-gradient(135deg, rgba(11, 60, 110, 0.85), rgba(196, 81, 46, 0.80)),
+                        url('https://unsplash.com') center/cover;
+            color: var(--blanco);
+            text-align: center;
+            padding: 6.5rem 1.5rem;
+        }
+        .badge {
+            background: var(--oro-sol);
+            color: var(--azul-misti);
+            padding: 0.35rem 1rem;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        .hero h1 { font-size: 3.2rem; font-weight: 800; margin-bottom: 0.5rem; letter-spacing: 1px; }
+        .hero p { font-size: 1.25rem; max-width: 620px; margin: 0 auto 2rem; opacity: 0.95; }
+
+        .btn {
+            background: var(--oro-sol);
+            color: var(--azul-misti);
+            padding: 0.9rem 2.2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.05rem;
+            display: inline-block;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(242, 160, 31, 0.4); }
+
+        /* Contenedores */
+        section { padding: 4.5rem 6%; max-width: 1150px; margin: auto; }
+        .titulo-seccion { text-align: center; margin-bottom: 3rem; }
+        .titulo-seccion h2 { font-size: 2.2rem; color: var(--azul-misti); margin-bottom: 0.4rem; }
+        .titulo-seccion p { color: #5A5A5A; font-size: 1.05rem; }
+
+        /* Grid de 5 Destinos */
+        .grid-destinos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.8rem;
+        }
+        .destino-card {
+            background: var(--blanco);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+            transition: transform 0.3s;
+        }
+        .destino-card:hover { transform: translateY(-5px); }
+        .destino-img { height: 200px; width: 100%; object-fit: cover; }
+        .destino-info { padding: 1.4rem; }
+        .dia-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--blanco);
+            background: var(--rojo-sillar);
+            padding: 0.2rem 0.7rem;
+            border-radius: 12px;
+            display: inline-block;
+            margin-bottom: 0.6rem;
+        }
+        .dia-tag.dia2 { background: var(--verde-campina); }
+        .destino-info h3 { color: var(--azul-misti); font-size: 1.25rem; margin-bottom: 0.4rem; }
+        .destino-info p { font-size: 0.92rem; color: #555; }
+
+        /* Itinerario Resumen */
+        .itinerario-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .dia-box {
+            background: var(--blanco);
+            padding: 2rem;
+            border-radius: 16px;
+            border-top: 5px solid var(--azul-misti);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .dia-box.d2 { border-top-color: var(--verde-campina); }
+        .dia-box h3 { color: var(--azul-misti); margin-bottom: 1.2rem; font-size: 1.4rem; }
+        .hora-item { display: flex; gap: 1rem; margin-bottom: 0.9rem; font-size: 0.95rem; }
+        .hora { font-weight: 700; color: var(--rojo-sillar); min-width: 95px; }
+
+        /* Pasaporte Interactivo */
+        .pasaporte-card {
+            background: var(--blanco);
+            border: 2px dashed var(--oro-sol);
+            border-radius: 20px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+        }
+        .sellos-wrap { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.9rem; margin: 1.5rem 0; }
+        .sello-btn {
+            padding: 0.75rem 1.3rem;
+            border: 2px solid #D0D0D0;
+            border-radius: 12px;
+            background: var(--crema-sillar);
+            font-weight: 700;
+            color: #666;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        .sello-btn.activo {
+            border-color: var(--rojo-sillar);
+            background: #FDECE8;
+            color: var(--rojo-sillar);
+            transform: scale(1.05);
+        }
+
+        /* Tarifa y Reserva */
+        .reserva-box {
+            background: linear-gradient(135deg, var(--azul-misti), #07284B);
+            color: var(--blanco);
+            border-radius: 20px;
+            padding: 3.5rem 2rem;
+            text-align: center;
+            max-width: 780px;
+            margin: auto;
+        }
+        .precio { font-size: 3.5rem; font-weight: 800; color: var(--oro-sol); margin: 0.5rem 0; }
+        .chips-incluye {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin: 1.5rem 0 2.2rem;
+        }
+        .chip {
+            background: rgba(255,255,255,0.12);
+            padding: 0.45rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--azul-misti);
+            color: var(--blanco);
+            text-align: center;
+            padding: 2.5rem 1rem;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+        footer p { opacity: 0.85; margin-top: 0.4rem; }
+
+        @media (max-width: 650px) {
+            .hero h1 { font-size: 2.3rem; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="marca">SILLAR <span>&</span> MISTI</div>
+        <nav>
+            <a href="#destinos">Destinos</a>
+            <a href="#itinerario">Itinerario</a>
+            <a href="#pasaporte">Pasaporte</a>
+            <a href="#reserva">Reservar</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <span class="badge">Arequipa · 2 Días y 1 Noche</span>
+        <h1>SILLAR & MISTI</h1>
+        <p>“Historia, cultura y paisajes en un solo recorrido”</p>
+        <a href="#reserva" class="btn">Reservar ahora · S/ 635</a>
+    </div>
+
+    <section id="destinos">
+        <div class="titulo-seccion">
+            <h2>5 Lugares Imperdibles</h2>
+            <p>Un circuito circular cómodo, cultural y en grupos reducidos (máx. 12 viajeros)</p>
+        </div>
+
+        <div class="grid-destinos">
+            <div class="destino-card">
+                <img class="destino-img" src="https://wikimedia.org" alt="Plaza de Armas de Arequipa">
+                <div class="destino-info">
+                    <span class="dia-tag">Día 1 · Inicio y Fin</span>
+                    <h3>1. Plaza de Armas</h3>
+                    <p>Portales de sillar volcánico y la majestuosa Catedral en el corazón histórico.</p>
+                </div>
+            </div>
+
+            <div class="destino-card">
+                <img class="destino-img" src="https://wikimedia.org" alt="Museo Santuarios Andinos">
+                <div class="destino-info">
+                    <span class="dia-tag">Día 1 · Cultura</span>
+                    <h3>2. Museo Santuarios Andinos</h3>
+                    <p>Descubre a la Dama de Ampato (Momia Juanita) y las ofrendas incas.</p>
+                </div>
+            </div>
+
+            <div class="destino-card">
+                <img class="destino-img" src="https://wikimedia.org" alt="Mirador de Yanahuara">
+                <div class="destino-info">
+                    <span class="dia-tag">Día 1 · Hora Dorada</span>
+                    <h3>3. Mirador de Yanahuara</h3>
+                    <p>Arcos de sillar del siglo XVIII con vista privilegiada al volcán Misti al atardecer.</p>
+                </div>
+            </div>
+
+            <div class="destino-card">
